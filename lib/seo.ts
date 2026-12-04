@@ -8,9 +8,11 @@ type PageMeta = {
   image?: { src: string; width: number; height: number };
   type?: "website" | "article";
   absoluteTitle?: boolean;
+  /** noindex,follow; such pages must also be left out of the sitemap. */
+  noindex?: boolean;
 };
 
-export function pageMetadata({ title, description, path, image, type = "website", absoluteTitle }: PageMeta): Metadata {
+export function pageMetadata({ title, description, path, image, type = "website", absoluteTitle, noindex }: PageMeta): Metadata {
   const url = canonicalUrl(path);
   const og = image ?? { src: DEFAULT_OG_IMAGE, width: 1200, height: 630 };
   const imageUrl = absoluteUrl(og.src);
@@ -19,6 +21,7 @@ export function pageMetadata({ title, description, path, image, type = "website"
     title: { absolute: fullTitle },
     description,
     alternates: { canonical: url },
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type,
       url,

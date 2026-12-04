@@ -23,6 +23,7 @@ const posts = defineCollection({
       cover: s.image().optional(),
       cover_alt: s.string().optional(),
       sample: s.boolean().default(false),
+      expired: s.boolean().default(false),
       slug: s.path(),
       content: s.markdown(),
       body: s.raw(),

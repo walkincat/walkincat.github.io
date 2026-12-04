@@ -19,6 +19,7 @@ export function PostRow({ post }: { post: Post }) {
         {post.summary ? <p className="wc-row__summary">{post.summary}</p> : null}
         <div className="wc-row__line">
           {post.sample ? <span className="wc-sample">範例</span> : null}
+          {post.expired ? <span className="wc-badge wc-badge--expired">已過期</span> : null}
         </div>
       </div>
     </li>

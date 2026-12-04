@@ -19,7 +19,7 @@ export function PostCard({ post, index, eager = false }: { post: Post; index: nu
             {date ? "・" : null}
             {readingMinutes(post.body)} 分鐘
           </span>
-          <span className="wc-nia">非投資建議</span>
+          <span className="wc-nia">{post.expired ? "已過期・" : null}非投資建議</span>
         </div>
       </div>
     </article>

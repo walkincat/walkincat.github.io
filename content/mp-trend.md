@@ -5,6 +5,7 @@ summary: "趨勢智盈為「保本理財」，主要選用五種幣種的幣本�
 risk_note: []
 cover: ./img/2021-07-28-matrixport/logo-cover.webp
 cover_alt: "工具分享 | 年化高達 80% 的保本理財 -- 趨勢智盈 的封面"
+expired: true
 ---
 
 > 趨勢智盈為「保本理財」，主要選用五種幣種的幣本位為投資標的（USDC / USDT / ETH / BTC /BCH）去預測市場在接下來一週的行情是否會如預期漲跌。
