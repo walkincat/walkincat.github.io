@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cover } from "@/components/Cover";
+import { ExpiredNotice } from "@/components/ExpiredNotice";
 import { RiskNote } from "@/components/RiskNote";
 import { formatDate, getPost, posts } from "@/lib/posts";
 import { pageMetadata } from "@/lib/seo";
@@ -25,6 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     path: post.permalink,
     type: "article",
     image: post.cover,
+    noindex: post.expired,
   });
 }
 
@@ -54,6 +56,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
             {post.sample ? <span className="wc-badge wc-badge--sample">範例內容</span> : null}
           </div>
         ) : null}
+        {post.expired ? <ExpiredNotice /> : null}
         {post.summary ? <p className="wc-post__summary">{post.summary}</p> : null}
         {post.cover ? (
           <Cover cover={post.cover} alt={post.cover_alt ?? `${post.title} 的封面`} className="wc-cover wc-post__cover" eager />

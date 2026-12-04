@@ -14,6 +14,9 @@ export function sortPosts<T extends { date?: string; title: string }>(list: read
 
 export const posts: Post[] = sortPosts(allPosts);
 
+/** Posts that belong in the sitemap; expired posts are noindex. */
+export const indexablePosts: Post[] = posts.filter((post) => !post.expired);
+
 export function getPost(slug: string): Post | undefined {
   return posts.find((post) => post.slug === slug);
 }
