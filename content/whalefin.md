@@ -5,6 +5,7 @@ summary: "對於準備入門加密貨幣投資的新手“小白”，或有過�
 risk_note: []
 cover: ./img/2022-02-04-whalefin/1-cover-png.webp
 cover_alt: "工商文章 | 從入門到進階，Amber Group 推出全新一站式加密金融服務平台無論是小白還是老手，Amber Group 幫你玩轉加密貨幣投資 的封面"
+expired: true
 ---
 
 ## 【引言】

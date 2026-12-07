@@ -5,9 +5,20 @@ import { SITE, canonicalsOf, isNoindex, readOut, robotsOf } from "./helpers.js";
 
 const CONTENT = join(import.meta.dir, "..", "content");
 
-// Expired sponsored posts (Panda, 2026-12-04): banner + noindex,follow, kept online, left out of the sitemap.
+// Expired sponsored posts: banner + noindex,follow, kept online, left out of the sitemap.
+// Panda 2026-12-04: bitgin ×4, mp-trend. Panda 2026-12-07: whalefin, woox, ascendex, matrixport.
 // Adding `expired: true` to another post must also add its slug here.
-const EXPIRED = ["bitgin", "bitgin-move-brick-1", "bitgin-move-brick-2", "bitgin-move-brick-3", "mp-trend"];
+const EXPIRED = [
+  "bitgin",
+  "bitgin-move-brick-1",
+  "bitgin-move-brick-2",
+  "bitgin-move-brick-3",
+  "mp-trend",
+  "whalefin",
+  "woox",
+  "ascendex",
+  "matrixport",
+];
 
 const BANNER = /<p class="wc-expired" role="note" data-expired-notice="true">/;
 const slugs = readdirSync(CONTENT)
