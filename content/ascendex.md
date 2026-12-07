@@ -5,6 +5,7 @@ summary: "還記得 WalkinCat 在7月時上線的第一篇文章嗎？ Solana �
 risk_note: []
 cover: ./img/2021-09-01-ascendex/logo-cover.webp
 cover_alt: "工商文章 | 火爆的 Solana 與 NFT 項目如何選? AscendEX 熱門項目指南 的封面"
+expired: true
 ---
 
 還記得 WalkinCat 在7月時上線的第一篇文章嗎？
