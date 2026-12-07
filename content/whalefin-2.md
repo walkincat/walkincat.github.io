@@ -6,6 +6,7 @@ risk_note:
   - "雙幣投資是浮動收益、非保本型的結構化投資產品：收益率在購買時固定，但結算幣種不確定，到期時取決於市場價與目標價的比較結果。"
 cover: ./img/2022-02-04-whalefin/1-cover.webp
 cover_alt: "工商文章 | 五大核心功能助力用戶加密資產增值，Amber Group 新產品 WhaleFin 詳解! 的封面"
+expired: true
 ---
 
 ## 【引言】

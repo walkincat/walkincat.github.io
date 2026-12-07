@@ -7,6 +7,7 @@ const CONTENT = join(import.meta.dir, "..", "content");
 
 // Expired sponsored posts: banner + noindex,follow, kept online, left out of the sitemap.
 // Panda 2026-12-04: bitgin ×4, mp-trend. Panda 2026-12-07: whalefin, woox, ascendex, matrixport.
+// Panda 2026-12-07 10:50: whalefin-2.
 // Adding `expired: true` to another post must also add its slug here.
 const EXPIRED = [
   "bitgin",
@@ -18,6 +19,7 @@ const EXPIRED = [
   "woox",
   "ascendex",
   "matrixport",
+  "whalefin-2",
 ];
 
 const BANNER = /<p class="wc-expired" role="note" data-expired-notice="true">/;
