@@ -42,7 +42,7 @@ The build downloads three OFL source fonts from a pinned `google/fonts` commit (
 ```sh
 bun install
 bun run dev          # local dev server
-bun run build        # velite -> next build -> font subsetting (writes out/; post-body-only characters go to a second Noto Sans TC file)
+bun run build        # velite -> next build -> font subsetting (writes out/; post-body-only characters go to a second Noto Sans TC file) -> old /post/<slug>.html redirect pages
 bun run typecheck
 bun test             # needs a build first; checks out/
 bun run linkcheck    # internal links and anchors; add `-- --external` to fetch external links
@@ -74,7 +74,7 @@ If `risk_note` is missing or empty, the post page shows the shared plain-languag
 
 A new `risk_note` item must be quoted word for word from the post body (whole sentences or list items; cutting is fine, rewording or adding is not). `tests/risk-note-excerpt.test.js` checks this after normalizing whitespace and Markdown/HTML marks (the rules are at the top of that file). The 9 older notes (bitgin, bitgin-move-brick-1/2/3, defichaindtoken, footprint, icovsnft, whalefin-2, woonetwork-campaign) are paraphrases; the test lists them and does not require them to match.
 
-`content/` holds the 46 posts migrated from the old Hexo blog (2021–2023), with their original dates. Old URLs were `/post/<slug>.html`; the slug is unchanged, so `/post/foo.html` is now `/posts/foo/`.
+`content/` holds the 46 posts migrated from the old Hexo blog (2021–2023), with their original dates. Old URLs were `/post/<slug>.html`; the slug is unchanged, so `/post/foo.html` is now `/posts/foo/`. GitHub Pages cannot send a 301, so the build writes a redirect page `out/post/<slug>.html` for each of the 46 slugs in `lib/legacy-posts.ts` (`scripts/legacy-redirects.ts`): canonical link to the new URL, 0-second meta refresh, and a JS `location.replace` that keeps the query string and `#fragment`. The build fails if a target page is missing; `tests/legacy-redirects.test.js` checks all 46.
 
 It also holds 11 posts from the WalkinCat Substack (walkincat.substack.com, 2023), with their original dates (Taiwan time). The Substack weeklies from 2023-03-04 to 2023-06-17 are the same posts as the old-blog weeklies, so they were not added twice. The 2023 weeklies after that are `2023-June-W4` and `2023-July-W1`…`W5`. Images were downloaded into `content/img/` like the others; the canonical URL of each post is its page on this site.
 

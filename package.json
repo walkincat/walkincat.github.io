@@ -5,7 +5,7 @@
   "packageManager": "bun@1.3.14",
   "scripts": {
     "dev": "velite && next dev",
-    "build": "velite && next build && bun scripts/subset-fonts.ts",
+    "build": "velite && next build && bun scripts/subset-fonts.ts && bun scripts/legacy-redirects.ts",
     "og": "bun scripts/og.ts",
     "favicon": "bun scripts/make-favicon.ts",
     "test": "bun test",
