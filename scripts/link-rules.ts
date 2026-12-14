@@ -12,9 +12,14 @@ export const BOT_BLOCKING_HOSTS = new Set([
   "www.youtube.com",
 ]);
 
-// Instagram also rate-limits automated requests with 429 (Too Many Requests) while the page exists.
-// On these hosts 429 is a warning, like 403. On every other host 429 is still an error.
-export const RATE_LIMITING_HOSTS = new Set(["instagram.com", "www.instagram.com"]);
+// Instagram and Threads also rate-limit requests from CI IP ranges with 429 (Too Many Requests)
+// while the page exists. On these hosts 429 is a warning, like 403. On every other host 429 is still an error.
+export const RATE_LIMITING_HOSTS = new Set([
+  "instagram.com",
+  "www.instagram.com",
+  "threads.net",
+  "www.threads.net",
+]);
 
 /** "ok": link works. "warn": host blocks or rate-limits bots, not a broken link. "error": broken. */
 export function classifyExternalStatus(href: string, status: number): "ok" | "warn" | "error" {
