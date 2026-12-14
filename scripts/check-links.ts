@@ -5,7 +5,7 @@
 //   Exception: links that only appear on post pages (/posts/<slug>/) come from the migrated archive
 //   (2021-2023) and some of those sites are gone. They are printed as warnings, not failures.
 // - Bot blocking is a warning, not a broken link: 403 from x.com / Instagram / Threads / YouTube, and
-//   429 from Instagram. A 429 from any other host is still an error. Rules: scripts/link-rules.ts.
+//   429 from Instagram / Threads. A 429 from any other host is still an error. Rules: scripts/link-rules.ts.
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { classifyExternalStatus } from "./link-rules";
