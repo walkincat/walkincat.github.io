@@ -5,6 +5,7 @@ summary: "本次活動分為兩部分：每日抽獎和超級抽獎。"
 risk_note: []
 cover: ./img/2023-06-02-ton-summer-lottery/cover.webp
 cover_alt: "TON 夏季抽獎活動！總獎金高達一萬美元！抓住驚喜獎金的機會！ 的封面"
+expired: true
 ---
 
 > 本次活動分為兩部分：**每日抽獎**和**超級抽獎**。

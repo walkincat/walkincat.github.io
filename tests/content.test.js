@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { OUT, SITE, canonicalsOf, readOut } from "./helpers.js";
+import { OUT, SITE, canonicalsOf, isNoindex, readOut } from "./helpers.js";
 
 const CONTENT = join(import.meta.dir, "..", "content");
 
@@ -108,10 +108,10 @@ const SUBSTACK = {
 
 describe("Substack posts", () => {
   const locs = [...readOut("sitemap.xml").matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
-  test.each(Object.entries(SUBSTACK))("%s: canonical equals sitemap loc, original date, no Substack images", (slug, date) => {
+  test.each(Object.entries(SUBSTACK))("%s: in the sitemap unless noindex, own canonical, original date, no Substack images", (slug, date) => {
     const loc = `${SITE}/posts/${slug}/`;
     const html = readOut(`posts/${slug}/index.html`);
-    expect(locs).toContain(loc);
+    expect(locs.includes(loc)).toBe(!isNoindex(html));
     expect(canonicalsOf(html)).toEqual([loc]);
     expect(html).toMatch(new RegExp(`<time[^>]*datetime="${date}"`, "i"));
     expect(html).not.toMatch(/substackcdn\.com|substack-post-media/);
