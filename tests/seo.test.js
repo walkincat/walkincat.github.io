@@ -63,6 +63,18 @@ describe("per-page title, description, OG and Twitter card", () => {
   });
 });
 
+describe("titles and descriptions are unique across indexable pages", () => {
+  const pages = locs.map((loc) => {
+    const html = readOut(pageFor(loc));
+    return { loc, title: html.match(/<title>([^<]*)<\/title>/)[1].trim(), description: metaProperty(html, "description")[0].trim() };
+  });
+  test.each(["title", "description"])("%s", (field) => {
+    expect(pages.filter((page) => page[field] === "").map((page) => page.loc)).toEqual([]);
+    const byValue = Map.groupBy(pages, (page) => page[field]);
+    expect([...byValue.values()].filter((group) => group.length > 1).map((group) => group.map((page) => page.loc))).toEqual([]);
+  });
+});
+
 describe("home OG image", () => {
   const html = readOut("index.html");
   const image = metaProperty(html, "og:image")[0];

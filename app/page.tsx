@@ -2,8 +2,10 @@ import Link from "next/link";
 import { ArrowIcon } from "@/components/icons";
 import { EmptyState } from "@/components/EmptyState";
 import { IpCat } from "@/components/IpCat";
+import { JsonLd } from "@/components/JsonLd";
 import { PostCard } from "@/components/PostCard";
 import { PostRow } from "@/components/PostRow";
+import { homeJsonLd } from "@/lib/json-ld";
 import { posts } from "@/lib/posts";
 import { pageMetadata } from "@/lib/seo";
 import { HOME_TITLE, SITE_NAME, SITE_TAGLINE } from "@/lib/site";
@@ -20,6 +22,7 @@ export default function HomePage() {
   const latest = posts.slice(0, 5);
   return (
     <>
+      <JsonLd data={homeJsonLd} />
       <div className="wc12-home">
         <section className="wc-hero wc-hero--ip" aria-labelledby="hero-line">
           <IpCat className="wc-hero__ip" />
