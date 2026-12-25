@@ -95,6 +95,9 @@ Links shared on social media use UTM parameters: see [docs/utm.md](docs/utm.md).
 - Canonical form: `https://walkincat.org/path/` (https, apex domain, trailing slash). The home page is `https://walkincat.org/`.
 - The sitemap `<loc>` values are exactly the canonical strings. `tests/seo.test.js` checks every one.
 - The 404 page has `noindex` and no canonical, and is not in the sitemap (`tests/ip.test.js`).
+- Every indexable page has a unique title and meta description (`tests/seo.test.js`). When indexable posts share a `summary`, their meta description is the post title followed by the summary; a post without a `summary` uses its title; the summary shown on the page stays as written.
+- JSON-LD (`lib/json-ld.ts`): Organization and WebSite on the home page, BlogPosting on indexable posts. Values come from what the page shows, so posts have no `author`; validators report that as a warning (`tests/json-ld.test.js`).
+- `/llms.txt` (`app/llms.txt/route.ts`) is generated at build time. It lists the posts that are neither expired nor a 2023 weekly digest (`tests/llms.test.js`).
 - `/news/` is a reserved placeholder: `noindex`, left out of the sitemap and the navigation.
 - No-slash URLs get a 308 to the slash form. This is Cloudflare Pages' default behaviour, so no `_redirects` file is needed.
 - http to https and www to apex redirects are zone settings in Cloudflare, not part of this repository.

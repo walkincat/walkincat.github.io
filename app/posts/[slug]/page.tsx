@@ -3,10 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cover } from "@/components/Cover";
 import { ExpiredNotice } from "@/components/ExpiredNotice";
+import { JsonLd } from "@/components/JsonLd";
 import { RiskNote } from "@/components/RiskNote";
-import { formatDate, getPost, posts } from "@/lib/posts";
+import { blogPostingJsonLd } from "@/lib/json-ld";
+import { formatDate, getPost, metaDescription, posts } from "@/lib/posts";
 import { pageMetadata } from "@/lib/seo";
-import { SITE_TAGLINE } from "@/lib/site";
 
 type Params = { slug: string };
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!post) return {};
   return pageMetadata({
     title: post.title,
-    description: post.summary ?? SITE_TAGLINE,
+    description: metaDescription(post),
     path: post.permalink,
     type: "article",
     image: post.cover,
@@ -41,6 +42,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
 
   return (
     <main id="main">
+      {post.expired ? null : <JsonLd data={blogPostingJsonLd(post)} />}
       <article className="wc-post">
         <nav className="wc-crumbs" aria-label="麵包屑">
           <Link href="/posts/">教學</Link>

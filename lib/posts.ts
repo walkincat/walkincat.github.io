@@ -17,6 +17,18 @@ export const posts: Post[] = sortPosts(allPosts);
 /** Posts that belong in the sitemap; expired posts are noindex. */
 export const indexablePosts: Post[] = posts.filter((post) => !post.expired);
 
+const WEEKLY_DIGEST_SLUG = /^2023-[A-Za-z]+-W\d+$/;
+
+/** Posts listed in /llms.txt: indexable and not one of the 2023 weekly digests. */
+export const evergreenPosts: Post[] = indexablePosts.filter((post) => !WEEKLY_DIGEST_SLUG.test(post.slug));
+
+/** Meta description, unique per post: the summary, or the title without one; a summary shared with another indexable post gets the title in front. */
+export function metaDescription(post: Post): string {
+  if (!post.summary) return post.title;
+  const shared = indexablePosts.some((other) => other.slug !== post.slug && other.summary === post.summary);
+  return shared ? `${post.title}｜${post.summary}` : post.summary;
+}
+
 export function getPost(slug: string): Post | undefined {
   return posts.find((post) => post.slug === slug);
 }

@@ -5,6 +5,7 @@ summary: "這裡是 WalkinCat 官網上線的第一篇，過往的社群媒體�
 risk_note: []
 cover: ./img/logo-cover.webp
 cover_alt: "空投分享 | WalkinCat 上線啦 - IG、FB 按讚留言分享抽好禮！ 的封面"
+expired: true
 ---
 
 這裡是 WalkinCat 官網上線的第一篇，過往的社群媒體都好一段時間沒更新了，也想順便給新舊朋友發點福利！

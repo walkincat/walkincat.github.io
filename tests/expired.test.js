@@ -5,9 +5,11 @@ import { SITE, canonicalsOf, isNoindex, readOut, robotsOf } from "./helpers.js";
 
 const CONTENT = join(import.meta.dir, "..", "content");
 
-// Expired sponsored posts: banner + noindex,follow, kept online, left out of the sitemap.
+// Expired sponsored posts and ended campaigns: banner + noindex,follow, kept online, left out of the sitemap.
 // Panda 2026-12-04: bitgin ×4, mp-trend. Panda 2026-12-07: whalefin, woox, ascendex, matrixport.
 // Panda 2026-12-07 10:50: whalefin-2.
+// 2026-12-24, ended campaigns: ton-summer-lottery (a seven-day draw, post dated 2023-06-02),
+// woonetwork-campaign (4/22 to 5/31, 2022), airdrop (7/20 to 7/25, 2021).
 // Adding `expired: true` to another post must also add its slug here.
 const EXPIRED = [
   "bitgin",
@@ -20,6 +22,9 @@ const EXPIRED = [
   "ascendex",
   "matrixport",
   "whalefin-2",
+  "ton-summer-lottery",
+  "woonetwork-campaign",
+  "airdrop",
 ];
 
 const BANNER = /<p class="wc-expired" role="note" data-expired-notice="true">/;
