@@ -26,3 +26,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
   { name: "YouTube", href: "https://www.youtube.com/@walkincat2020" },
   { name: "X", href: "https://x.com/WalkinCatorg" },
 ];
+
+/** GA4 property shared with other sites; reports are split by hostname. */
+export const GA_MEASUREMENT_ID = "G-ZV83MTE5NJ";
+/** Cloudflare Web Analytics site token. It is public: every visitor receives it. */
+export const CF_BEACON_TOKEN = "d9c380ee2f7249e7aee57752b30488db";

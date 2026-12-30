@@ -90,6 +90,10 @@ Images live next to the posts in `content/img/<folder>/` (WebP, at most 1200 px 
 
 Links shared on social media use UTM parameters: see [docs/utm.md](docs/utm.md).
 
+## Analytics
+
+`components/Analytics.tsx` puts one inline script on every page. On the host `walkincat.org`, and on no other host, it loads GA4 and Cloudflare Web Analytics; local servers, previews and CI load neither. The GA4 property is shared with other sites, so filter reports by hostname. Client-side navigation is counted by the vendors' own history tracking (in GA4: Enhanced measurement → "Page changes based on browser history events", which must stay on). The old-URL redirect pages in `out/post/` carry no analytics: the visit is counted on the page they lead to.
+
 ## SEO rules
 
 - Canonical form: `https://walkincat.org/path/` (https, apex domain, trailing slash). The home page is `https://walkincat.org/`.
